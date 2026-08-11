@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+
+  <title>YDG — Youngy Deey</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          rgba(0,0,0,.72),
+          rgba(0,0,0,.95)
+        ),
+        url("images/go-crazy.jpg");
+
+      background-size: cover;
+      background-position: center;
+      filter: blur(2px);
+      transform: scale(1.05);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+
+    /* PROFILE */
+
+    .profile {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid white;
+      margin-bottom: 25px;
+      box-shadow: 0 0 35px rgba(255,0,0,.45);
+    }
+
+    .small-title {
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: #aaa;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    /* YDG */
+
+    h1 {
+      font-size: clamp(80px, 18vw, 180px);
+      line-height: .8;
+      letter-spacing: -8px;
+      font-weight: 900;
+      text-transform: uppercase;
+      text-shadow: 6px 6px 0 #9b0000;
+    }
+
+    .artist-name {
+      margin-top: 25px;
+      font-size: clamp(22px, 5vw, 40px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .description {
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+    /* COUNTDOWN */
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 600px;
+      margin: 35px auto;
+    }
+
+    .time {
+      background: rgba(10,10,10,.85);
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 18px 8px;
+    }
+
+    .time strong {
+      display: block;
+      font-size: clamp(28px, 6vw, 50px);
+      line-height: 1;
+    }
+
+    .time span {
+      display: block;
+      margin-top: 8px;
+      color: #888;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* BUTTONS */
+
+    .button {
+      display: inline-block;
+      padding: 14px 25px;
+      margin: 5px;
+      border-radius: 30px;
+      font-weight: 900;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .red {
+      background: #a90000;
+      border: 1px solid #e00000;
+    }
+
+    .black {
+      background: #111;
+      border: 1px solid #444;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    /* SECTIONS */
+
+    section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 90px 20px;
+    }
+
+    .section-title {
+      font-size: clamp(40px, 8vw, 70px);
+      text-transform: uppercase;
+      letter-spacing: -3px;
+    }
+
+    .section-subtitle {
+      color: #777;
+      margin-top: 5px;
+      margin-bottom: 40px;
+    }
+
+    /* TRACKS */
+
+    .tracks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .track {
+      background: #0b0b0b;
+      border: 1px solid #222;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .track:hover {
+      transform: translateY(-7px);
+      border-color: #8d0000;
+    }
+
+    .track-art {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .track-info {
+      padding: 25px;
+    }
+
+    .track-number {
+      color: #d00000;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .track-title {
+      font-size: 35px;
+      margin: 5px 0;
+      text-transform: uppercase;
+    }
+
+    .track-artist {
+      color: #777;
+      margin-bottom: 15px;
+    }
+
+    /* ARTIST */
+
+    .artist-section {
+      border-top: 1px solid #1d1d1d;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .artist-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid #333;
+    }
+
+    .artist-section h2 {
+      font-size: clamp(45px, 8vw, 80px);
+      text-transform: uppercase;
+      line-height: .9;
+      margin-bottom: 20px;
+    }
+
+    .artist-section p {
+      color: #999;
+      max-width: 650px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #191919;
+      color: #666;
+      font-size: 13px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 750px) {
+
+      .tracks {
+        grid-template-columns: 1fr;
+      }
+
+      .artist-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .artist-photo {
+        max-width: 300px;
+        margin: auto;
+      }
+
+      .artist-section p {
+        margin: auto;
+      }
+
+      h1 {
+        letter-spacing: -5px;
+      }
+    }
+
+    @media (max-width: 420px) {
+
+      .countdown {
+        gap: 5px;
+      }
+
+      .time {
+        padding: 14px 5px;
+      }
+
+      .time span {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= HERO ================= -->
+
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <!-- YOUR PROFILE PHOTO -->
+      <img
+        src="images/profile.jpg"
+        class="profile"
+        alt="Youngy Deey"
+      >
+
+      <div class="small-title">
+        Incoming EP
+      </div>
+
+      <h1>YDG</h1>
+
+      <div class="artist-name">
+        Youngy Deey
+      </div>
+
+      <p class="description">
+        GO CRAZY • SWAGGER
+      </p>
+
+
+      <!-- COUNTDOWN -->
+
+      <div class="countdown">
+
+        <div class="time">
+          <strong id="days">37</strong>
+          <span>Days</span>
+        </div>
+
+        <div class="time">
+          <strong id="hours">10</strong>
+          <span>Hours</span>
+        </div>
+
+        <div class="time">
+          <strong id="minutes">00</strong>
+          <span>Minutes</span>
+        </div>
+
+        <div class="time">
+          <strong id="seconds">00</strong>
+          <span>Seconds</span>
+        </div>
+
+      </div>
+
+
+      <a
+        href="#tracks"
+        class="button red"
+      >
+        Tracklist
+      </a>
+
+      <a
+        href="https://audiomack.com/danielodivwri0"
+        target="_blank"
+        class="button black"
+      >
+        Audiomack
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- ================= TRACKLIST ================= -->
+
+  <section id="tracks">
+
+    <h2 class="section-title">
+      Tracklist
+    </h2>
+
+    <p class="section-subtitle">
+      YDG — Incoming EP
+    </p>
+
+
+    <div class="tracks">
+
+
+      <!-- TRACK ONE -->
+
+      <article class="track">
+
+        <img
+          src="images/go-crazy.jpg"
+          class="track-art"
+          alt="Go Crazy artwork"
+        >
+
+        <div class="track-info">
+
+          <div class="track-number">
+            TRACK 01
+          </div>
+
+          <h3 class="track-title">
+            Go Crazy
+          </h3>
+
+          <p class="track-artist">
+            Youngy Deey
+          </p>
+
+          <a
+            href="https://audiomack.com/danielodivwri0"
+            target="_blank"
+            class="button red"
+          >
+            Listen
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- TRACK TWO -->
+
+      <article class="track">
+
+        <img
+          src="images/swagger.jpg"
+          class="track-art"
+          alt="Swagger artwork"
+        >
+
+        <div class="track-info">
+
+          <div class="track-number">
+            TRACK 02
+          </div>
+
+          <h3 class="track-title">
+            Swagger
+          </h3>
+
+          <p class="track-artist">
+            Youngy Deey
+          </p>
+
+          <a
+            href="https://audiomack.com/danielodivwri0"
+            target="_blank"
+            class="button red"
+          >
+            Listen
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= ARTIST ================= -->
+
+  <section class="artist-section">
+
+    <img
+      src="images/profile.jpg"
+      class="artist-photo"
+      alt="Youngy Deey"
+    >
+
+    <div>
+
+      <div class="small-title">
+        The Artist
+      </div>
+
+      <h2>
+        Youngy<br>
+        Deey
+      </h2>
+
+      <p>
+        Welcome to the official YDG EP page.
+        YDG is the upcoming project from Youngy Deey,
+        featuring two tracks — Go Crazy and Swagger.
+        Stay locked in and follow the countdown until
+        the project drops.
+      </p>
+
+      <br>
+
+      <a
+        href="https://audiomack.com/danielodivwri0"
+        target="_blank"
+        class="button red"
+      >
+        Open Audiomack
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    © 2026 Youngy Deey • YDG • Deeyminion Records
+
+  </footer>
+
+
+  <!-- ================= COUNTDOWN SCRIPT ================= -->
+
+  <script>
+
+    /*
+      RELEASE DATE
+
+      The countdown starts at approximately:
+      37 DAYS + 10 HOURS
+
+      Current target:
+      September 18, 2026 — 9:30 PM
+
+      Change this date whenever you have
+      your official release date.
+    */
+
+    const releaseDate =
+      new Date("2026-09-18T21:30:00");
+
+
+    function updateCountdown() {
+
+      const now = new Date();
+
+      let difference =
+        releaseDate - now;
+
+
+      if (difference <= 0) {
+
+        document.getElementById("days")
+          .textContent = "00";
+
+        document.getElementById("hours")
+          .textContent = "00";
+
+        document.getElementById("minutes")
+          .textContent = "00";
+
+        document.getElementById("seconds")
+          .textContent = "00";
+
+        return;
+      }
+
+
+      const days =
+        Math.floor(
+          difference /
+          (1000 * 60 * 60 * 24)
+        );
+
+
+      difference %=
+        (1000 * 60 * 60 * 24);
+
+
+      const hours =
+        Math.floor(
+          difference /
+          (1000 * 60 * 60)
+        );
+
+
+      difference %=
+        (1000 * 60 * 60);
+
+
+      const minutes =
+        Math.floor(
+          difference /
+          (1000 * 60)
+        );
+
+
+      const seconds =
+        Math.floor(
+          (difference % (1000 * 60)) /
+          1000
+        );
+
+
+      document.getElementById("days")
+        .textContent =
+        String(days).padStart(2, "0");
+
+
+      document.getElementById("hours")
+        .textContent =
+        String(hours).padStart(2, "0");
+
+
+      document.getElementById("minutes")
+        .textContent =
+        String(minutes).padStart(2, "0");
+
+
+      document.getElementById("seconds")
+        .textContent =
+        String(seconds).padStart(2, "0");
+
+    }
+
+
+    updateCountdown();
+
+    setInterval(
+      updateCountdown,
+      1000
+    );
+
+  </script>
+
+</body>
+</html>
+your-project
+│
+├── index.html
+│
+└── images
+    ├── profile.jpg
+    ├── go-crazy.jpg
+    └── swagger.jpg
